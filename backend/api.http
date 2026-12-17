@@ -1,7 +1,5 @@
 POST http://localhost:9090/register 
 Content-Type: application/json
-
-
 {
     "username" :"abc",
     "password" :"123",
@@ -84,3 +82,60 @@ Content-Type: application/json
 
 GET http://localhost:9090/user/get_all_users
 Content-Type: application/json
+
+### Create Post
+POST http://localhost:9090/post
+Content-Type: application/json
+
+{
+    "token": "030f72b9fd2d059dcb9f7595f3bac64abf85e405d4e1d3004aaf42f740bdd29c",
+    "body": "Hello LinkedIn! This is my first post."
+}
+
+### Get All Posts
+GET http://localhost:9090/posts
+Content-Type: application/json
+
+### Add Comment
+POST http://localhost:9090/comment
+Content-Type: application/json
+
+{
+    "token": "030f72b9fd2d059dcb9f7595f3bac64abf85e405d4e1d3004aaf42f740bdd29c",
+    "post_id": "6b227297284987e1edfcca63",
+    "commentBody": "This is a comment"
+}
+
+### Get Comments by Post
+GET http://localhost:9090/get_comments
+Content-Type: application/json
+
+{
+    "post_id": "6b227297284987e1edfcca63"
+}
+
+### Increment Likes
+POST http://localhost:9090/increment_post_like
+Content-Type: application/json
+
+{
+    "post_id": "6b227297284987e1edfcca63"
+}
+
+### Delete Comment
+DELETE http://localhost:9090/delete_comments
+Content-Type: application/json
+
+{
+    "token": "030f72b9fd2d059dcb9f7595f3bac64abf85e405d4e1d3004aaf42f740bdd29c",
+    "comment_id": "6b227297284987e1edfcca63"
+}
+
+### Delete Post
+POST http://localhost:9090/delete_post
+Content-Type: application/json
+
+{
+    "token": "030f72b9fd2d059dcb9f7595f3bac64abf85e405d4e1d3004aaf42f740bdd29c",
+    "post_id": "6b227297284987e1edfcca63"
+}

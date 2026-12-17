@@ -1,6 +1,7 @@
 import User from "../models/user.model.js";
 import Profile from "../models/profile.model.js";
 import Post from "../models/posts.model.js";
+import Comment from "../models/comments.model.js";
 
 
 import bycrypt from "bcryptjs";
@@ -25,7 +26,7 @@ export const createPost = async (req,res) =>{
             userId: user._id,
             body: req.body.body,
             media: req.file != undefined ? req.file.filename : "",
-            fileType: req.file != undefined ? req.mimetype.split("/") : ""
+            fileType: req.file != undefined ? req.file.mimetype.split("/")[1]: ""
         })
  
         await post.save();
@@ -50,6 +51,7 @@ export const getAllPosts = async (req,res) =>{
 
 
  export const deletePost = async(req,res)=>{
+    const { token, post_id } = req.body;
 
      try{
 
@@ -71,7 +73,7 @@ export const getAllPosts = async (req,res) =>{
             return res.status(404).json({ message: "Unauthorized"})
         }
 
-        await Post.deletePost({_id: post_id });
+        await Post.deleteOne({_id: post_id });
 
         return res.json({ messge: "Post Deleted"})
 
@@ -101,10 +103,10 @@ export const commentPost = async(req,res)=>{
             return res.status(404).json({ message: "User not found"})
         }
 
-        const comment = new Coment({
+        const comment = new Comment({
             userId: user._id,
             postId: post._id,
-            comment: comment
+            comment: commentBody
         });
 
 
@@ -146,7 +148,7 @@ export const get_comments_by_post = async (req,res) =>{
 
 export const delete_comment_of_user = async (req,res) =>{
      
-          const { token, post_id } = req.body;
+          const { token, comment_id } = req.body;
 
           try{
 
@@ -181,6 +183,7 @@ export const delete_comment_of_user = async (req,res) =>{
 
 
     export const increment_likes = async(req,res)=>{
+        const { post_id } = req.body;
         try{
             const post = await Post.findOne({_id: post_id });
             
